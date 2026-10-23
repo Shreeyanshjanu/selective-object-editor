@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env
+
+# SAM checkpoints (large binary files - download separately)
+checkpoints/
+*.pth
+*.part
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Gradio
+.gradio/
+outputs/
+
+# Evaluation outputs (regenerate locally)
+images/output/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*

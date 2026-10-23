@@ -1,0 +1,10 @@
+# ZeroGPU needs CUDA-enabled torch, not the CPU-only index.
+--index-url https://pypi.org/simple
+
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.5.2
+opencv-python-headless==5.0.0.93
+gradio==6.30.0
+spaces==0.51.3
+segment-anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf
