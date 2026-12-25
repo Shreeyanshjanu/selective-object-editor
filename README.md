@@ -1,177 +1,92 @@
----
-title: Selective Object Editor
-emoji: 🎨
-colorFrom: red
-colorTo: blue
-sdk: gradio
-sdk_version: 6.30.0
-python_version: "3.12.12"
-app_file: app.py
-pinned: false
----
-
 # Selective Object Editor
 
-A Windows desktop app that lets you load a photo, click on one object, and
-recolor **only that object** — every other pixel stays bit-for-bit identical
-to the original. No whole-image regeneration, no AI hallucination.
+**[Try the live demo on Hugging Face](https://huggingface.co/spaces/shreeyanshJanu/selective-object-editor-2)** · [Open full screen](https://shreeyanshjanu-selective-object-editor-2.hf.space) · [Run locally](#run-locally)
 
-![before/after placeholder](images/screenshots/before_after.jpg)
-*(screenshot coming soon — press `s` in the app and the side-by-side it saves
-is exactly what belongs here)*
+Click an object in a photo to change its color without repainting the whole scene. Meta's Segment Anything Model (SAM) selects the object, and OpenCV changes its color while keeping the original shading and texture visible.
 
-## How It Works
+![A ceramic mug on books, its white silhouette on a black mask, and the mug tinted violet using the blue LAB preset](images/examples/mug-recolor.png)
 
-The pipeline runs at **original image resolution**; the display window is
-only a scaled-down view:
+Left to right: the [original photo](images/input/test_image_3.jpg), the SAM mask, and the result using the **blue** preset in **LAB** mode. One click at `(280, 550)` selected 47,383 pixels in the full-size photo. No pixels outside the mask changed.
 
-1. **SAM segmentation** (`src/segmenter.py`) — Meta's Segment Anything Model
-   (ViT-B) computes image embeddings once via `set_image()`. Every left-click
-   adds a foreground point, every right-click a background point, and SAM
-   returns the best-scoring mask instantly (embeddings are reused).
-2. **Mask cleanup** (`src/mask_utils.py`) — the raw mask can be eroded or
-   dilated (`<` / `>`) to tighten or expand the selection.
-3. **Feathering** (`src/mask_utils.py`) — a Gaussian blur turns the binary
-   mask into a soft alpha (0 → 1 ramp at the edges) so the edit melts in
-   without a hard seam.
-4. **Recoloring** (`src/recolor.py`) — two modes:
-   - **HSV mode**: sets the Hue to a target value and boosts Saturation,
-     while leaving Value untouched — highlights and shadows survive.
-   - **LAB mode**: shifts the a/b color channels toward the target while
-     leaving L untouched — tints white/grey objects that have no hue to grab.
-5. **Blending** (`src/blend.py`) — `result = alpha * edited + (1 - alpha) * original`.
-   Pixels where alpha == 0 are copied verbatim from the original, so
-   untouched areas are guaranteed identical.
+## Try it in your browser
 
-## Windows Setup
+1. Upload the sample photo or one of your own. Leave **Foreground point** selected and click inside the object. The first click may take longer while the Space waits for a GPU and SAM processes the image.
+2. If the handle is missing, add a foreground point on it. If the selection includes the gap inside the handle, switch to **Background point** and click the gap.
+3. For the mug, choose **LAB** and the **blue** preset. For an object that already has a strong color, try **HSV** instead. Choose **custom (picker)** to use your own color.
+4. Use **Mask adjust** to shrink or expand the selection and **Feather** to soften its edge. Switch between **Before (original)** and **After (edited)** to check the result.
 
-Requires Python 3.10 or 3.11.
+**Reset clicks** clears the selection without discarding the photo. The web preview shows your click markers. For a clean PNG, a separate mask, and a side-by-side comparison, use the [desktop editor](#desktop-editor).
 
-```bash
-# 1. Create and activate a virtual environment
-cd C:\path\to\object-editor
-python -m venv venv
-venv\Scripts\activate
+## How it works
 
-# 2. Install PyTorch (CPU build works; use the cu121 index URL for NVIDIA GPUs)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+- **Selection:** [SAM ViT-B](src/segmenter.py) predicts several masks from your foreground and background points. The editor uses the highest-scoring mask and reuses the image embedding for later clicks.
+- **Edges:** [Mask processing](src/mask_utils.py) shrinks or expands the selection, then applies a Gaussian blur to control how strongly the edit blends into the original at the boundary.
+- **Color:** The [recoloring functions](src/recolor.py) adjust hue and saturation in HSV, or shift the color channels in LAB while keeping lightness fixed. LAB is useful for white or gray objects. The target acts as a tint, so highlights and shadows can look different from the color swatch.
+- **Output:** Both editors [blend the edit](src/blend.py) at the original image resolution, then copy the original pixels back outside the adjusted mask. The quality of the selection determines which pixels are protected.
 
-# 3. Install the rest
-pip install -r requirements.txt
-pip install segment-anything @ git+https://github.com/facebookresearch/segment-anything.git
+The [Gradio app](app.py) uses Hugging Face ZeroGPU for segmentation and keeps a separate CPU cache for each browser session. Changing colors, feathering, or the preview uses the existing mask without requesting another GPU.
 
-# 4. Download the SAM checkpoint into checkpoints/
-python download_checkpoint.py
-# (or place sam_vit_b_01ec64.pth in checkpoints/ manually)
+## Run locally
+
+Use Git and Python 3.12 or 3.13. A CPU is enough; the editor uses CUDA when available. In Windows PowerShell:
+
+```powershell
+git clone https://github.com/Shreeyanshjanu/selective-object-editor.git
+cd selective-object-editor
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-## Usage
+The [local requirements](requirements.txt) include PyTorch, OpenCV, NumPy, Gradio, Spaces, and [Segment Anything](https://github.com/facebookresearch/segment-anything). Git is needed because pip installs SAM from its repository.
 
-### Web demo (Gradio)
+### Local web app
 
-```bash
-pip install -r requirements.txt
-python app.py        # then open http://127.0.0.1:7860
+```powershell
+python app.py
 ```
 
-Upload an image, pick Foreground/Background, and click on the object. The
-first click computes the image embedding; subsequent clicks reuse its CPU
-cache. Each browser session owns its own cache. Color controls run on CPU
-without requesting a GPU. The SAM checkpoint downloads automatically at startup.
+Open the local URL printed by Gradio, usually `http://127.0.0.1:7860`. On first launch, the app downloads the SAM ViT-B checkpoint (about 375 MB) to `checkpoints/`.
 
-**Hugging Face ZeroGPU deploy**: upload the contents of the sibling
-`object-editor-spaces/` folder at the Space repository root, including its
-`app.py`, `src/`, `README.md`, and `requirements.txt`. Keep **ZeroGPU** hardware.
-The real SAM inference helper uses `@spaces.GPU(duration=60)`; do not add a
-placeholder GPU function. Upload all updated files together, replacing old versions.
+### Desktop editor
 
-`requirements-spaces.txt` is the source deployment dependency list; the bundle
-copies it as `requirements.txt`. It uses CUDA-enabled torch 2.13.0, torchvision
-0.28.0, Spaces 0.51.3 and headless OpenCV. Do not use the CPU-only torch index
-on ZeroGPU. The README header selects Python 3.12.12 and Gradio 6.30.0.
+If you haven't run the web app yet, run `python download_checkpoint.py` once. Both editors use the same `checkpoints/sam_vit_b_01ec64.pth` file.
 
-After the rebuild, refresh, upload a photo, and place one foreground point
-inside an object. Expect a SAM score and a nonzero Mask pixel count. GPU
-availability and daily quotas can delay or reject requests. The runtime logs
-show device, cache reuse, prompt count, SAM score and mask size. Local execution
-still supports CPU torch; no hosted GPU is required to run locally.
-
-### Desktop app
-
-```bash
-python main.py --image images/input/your-photo.jpg
-
-# Start with a specific recolor target
-python main.py --image photo.jpg --color green    # preset name
-python main.py --image photo.jpg --color 60       # OpenCV hue (0-179)
+```powershell
+python main.py --image images/input/test_image_3.jpg --color blue
 ```
 
-Preset color names: `red`, `yellow`, `green`, `magenta`, `blue`, `orange`.
+Left-click the mug and press `m` to switch from HSV to LAB. Press `s` to save three timestamped files in `images/output/`: a full-resolution edited PNG, a binary mask PNG, and a before/after JPEG.
 
-Workflow: left-click the object → it recolors live → refine with the keys
-below → press `s` to save.
+| Control | Action |
+| --- | --- |
+| Left-click / right-click | Include a point / exclude a point |
+| `c` / `m` | Cycle preset colors / switch between HSV and LAB |
+| `n` / `d` | Switch between flat and natural styles / toggle detail enhancement |
+| `[` / `]` | Decrease / increase HSV hue (a relative shift in natural mode) |
+| `<` / `>` | Shrink / expand the mask |
+| `-` / `=` | Decrease / increase feathering |
+| `b` / `Space` | Compare before and after / cycle through the original, mask, and edit |
+| `a` | Toggle the grayscale alpha preview |
+| `r` / `s` | Reset clicks / save results |
+| `q` or `Esc` | Quit |
 
-### Key Bindings
+The [desktop command](main.py) accepts a preset name or an OpenCV hue from `0` to `179` for `--color`. Use `--output-dir` to change the save folder or `--checkpoint` to point to an existing ViT-B checkpoint.
 
-| Key | Action |
-|---|---|
-| Left-click | Add foreground point (object is here) |
-| Right-click | Add background point (object is NOT here) |
-| `c` | Cycle preset target colors |
-| `m` | Toggle recolor mode (HSV ↔ LAB) |
-| `[` / `]` | Decrease / increase target hue |
-| `b` | Toggle before / after view |
-| `-` / `=` | Decrease / increase edge feather amount |
-| `<` / `>` | Erode / dilate mask (shrink / expand) |
-| `a` | Toggle alpha preview (grayscale) |
-| `SPACE` | Cycle view (after → before → mask debug) |
-| `r` | Reset all clicks |
-| `s` | Save edited image + side-by-side + mask |
-| `q` / `ESC` | Quit |
+## Tests and evaluation
 
-### Saved Files
+- **Web regression tests:** Run `python -m unittest -v test_zero_gpu` to check session isolation, cached predictions, error handling, and background preservation. The [tests](test_zero_gpu.py) use a simulated predictor, so no checkpoint or GPU is needed.
+- **Image comparisons:** With the checkpoint installed, run `python evaluate.py` to compare SAM, GrabCut, and color thresholding on the [four sample photos](images/input). The [evaluation script](evaluate.py) also compares recoloring and inpainting methods and writes image strips and CSV files to `images/output/eval/`. See the [comparison report](COMPARISON.md) for recorded measurements.
 
-Pressing `s` writes three timestamped files to `images/output/`:
+<details>
+<summary>Deploy a copy on Hugging Face Spaces</summary>
 
-- `{name}_edited_{ts}.png` — recolored result at original resolution
-  (lossless PNG, so outside-mask pixels stay identical)
-- `{name}_sidebyside_{ts}.jpg` — labeled BEFORE | AFTER comparison
-- `{name}_mask_{ts}.png` — the binary mask used for the edit
+Create a Gradio Space with ZeroGPU hardware. Copy [app.py](app.py) and [src/](src) to the Space root, and use [requirements-spaces.txt](requirements-spaces.txt) as the Space's `requirements.txt`. This deployment profile pins CUDA-enabled PyTorch and headless OpenCV.
 
-## Project Structure
+Use the YAML header from the [deployed Space's README](https://huggingface.co/spaces/shreeyanshJanu/selective-object-editor-2/blob/main/README.md) at the top of the Space's own `README.md`. It sets `app_file: app.py`, Gradio 6.30.0, and Python 3.12.12. The app downloads the model weights at startup.
 
-```
-object-editor/
-├── app.py                   # Gradio web demo (same pipeline as main.py)
-├── main.py                  # desktop app entry: UI loop, orchestration only
-├── requirements.txt         # local Windows deps
-├── requirements-spaces.txt  # Hugging Face ZeroGPU deps (CUDA torch)
-├── download_checkpoint.py   # downloads the SAM ViT-B checkpoint
-├── checkpoints/             # sam_vit_b_01ec64.pth goes here
-├── images/
-│   ├── input/               # your photos
-│   └── output/              # saved results
-└── src/
-    ├── segmenter.py         # SAM wrapper (embed once, predict per click)
-    ├── mask_utils.py        # clean / adjust / feather the mask
-    ├── recolor.py           # HSV and LAB recoloring
-    ├── blend.py             # feathered alpha compositing
-    ├── ui.py                # display scaling, coordinate conversion, drawing
-    ├── reshape.py           # (stretch goal) shape editing
-    └── inpaint.py           # (stretch goal) hole filling
-```
-
-## Troubleshooting
-
-- **"SAM checkpoint not found"** — run `python download_checkpoint.py` or place
-  `sam_vit_b_01ec64.pth` inside `checkpoints/`.
-- **Mask is wrong** — add more left-clicks on the object and right-clicks on
-  the background around it.
-- **White/grey object won't recolor** — press `m` to switch to LAB mode; HSV
-  hue has nothing to grab onto when saturation is near zero.
-- **Slow first click** — the one-time image embedding takes a few seconds on
-  CPU; every click after that is fast.
+</details>
 
 ## License
 
-MIT
+Released under the [Apache License 2.0](LICENSE).
