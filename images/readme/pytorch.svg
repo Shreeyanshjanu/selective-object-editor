@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="36" viewBox="0 0 112 36" role="img" aria-label="PyTorch" font-family="Segoe UI, Arial, sans-serif">
+  <title>PyTorch</title>
+  <!-- PyTorch mark: Simple Icons, https://simpleicons.org/ -->
+  <rect x="0.5" y="0.5" width="111" height="35" rx="9" fill="#F7F8FC" stroke="#D9DFEA"/>
+  <path transform="translate(11 8) scale(.833333)" fill="#EE4C2C" d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/>
+  <text x="39" y="23.3" font-size="15" font-weight="600" fill="#1A2138">PyTorch</text>
+</svg>

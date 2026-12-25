@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="246" viewBox="0 0 960 246" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">How the hosted editor handles clicks and color changes</title>
+  <desc id="desc">A point prompts SAM on ZeroGPU to predict a new mask. Color and edge controls reuse the session's saved mask. Both paths lead to CPU recoloring, blending, and a preview.</desc>
+  <rect x=".75" y=".75" width="958.5" height="244.5" rx="16" fill="#F8FAFD" stroke="#DAE0ED" stroke-width="1.5"/>
+  <g stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 68h46m-8-7 8 7-8 7M462 68h24q12 0 12 12v12q0 12 12 12h22m-8-7 8 7-8 7" stroke="#6552CE"/>
+    <path d="M204 178h46m-8-7 8 7-8 7M462 178h24q12 0 12-12v-12q0-12 12-12h22m-8-7 8 7-8 7" stroke="#137D72"/>
+    <path d="M756 123h45m-8-7 8 7-8 7" stroke="#55627E"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="24" y="29" width="180" height="78" rx="11" fill="white" stroke="#CDD5E5"/>
+    <rect x="24" y="139" width="180" height="78" rx="11" fill="white" stroke="#CDD5E5"/>
+    <rect x="256" y="29" width="206" height="78" rx="11" fill="#ECE9FF" stroke="#C5BAF7"/>
+    <rect x="256" y="139" width="206" height="78" rx="11" fill="#E0F6F1" stroke="#97D8C9"/>
+    <rect x="538" y="79" width="218" height="88" rx="11" fill="#1A2138" stroke="#1A2138"/>
+    <rect x="807" y="79" width="129" height="88" rx="11" fill="white" stroke="#CDD5E5"/>
+  </g>
+  <g text-anchor="middle" font-size="19" font-weight="700" fill="#1A2138">
+    <text x="114" y="62">Add a point</text>
+    <text x="114" y="172">Edit controls</text>
+    <text x="359" y="62" fill="#4E3DB2">SAM on ZeroGPU</text>
+    <text x="359" y="172" fill="#07675F">Cached mask</text>
+    <text x="647" y="117" fill="white">Recolor and blend</text>
+    <text x="871.5" y="150">Preview</text>
+  </g>
+  <g text-anchor="middle" font-size="16.5" fill="#465574">
+    <text x="114" y="87">Include or exclude</text>
+    <text x="114" y="197">Color or edges</text>
+    <text x="359" y="87">Predict a new mask</text>
+    <text x="359" y="197">Reuse the selection</text>
+    <text x="647" y="144" fill="#E5EBFF">OpenCV + NumPy on CPU</text>
+  </g>
+  <g stroke-width="2.5" stroke="#485777" stroke-linejoin="round">
+    <rect x="851" y="96" width="41" height="30" rx="5" fill="#E1E6EF"/>
+    <path d="M872 96h15q5 0 5 5v20q0 5-5 5h-15Z" fill="#AC9DFF"/>
+    <path d="M872 91v40" stroke-linecap="round"/>
+  </g>
+</svg>

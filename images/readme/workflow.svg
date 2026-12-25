@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="174" viewBox="0 0 960 174" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Four steps to recolor an object</title>
+  <desc id="desc">Upload a photo, mark the object, choose its color, and compare the edited result with the original.</desc>
+  <rect x=".75" y=".75" width="958.5" height="172.5" rx="16" fill="#F8FAFD" stroke="#DAE0ED" stroke-width="1.5"/>
+  <g stroke="#8291AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M179 52h122m-8-8 8 8-8 8M419 52h122m-8-8 8 8-8 8M659 52h122m-8-8 8 8-8 8"/>
+  </g>
+  <g fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(120 52)">
+      <rect x="-28" y="-22" width="56" height="44" rx="7" fill="#E6ECFF" stroke="#4459A8"/>
+      <circle cx="-13" cy="-8" r="5" fill="#F3B83E" stroke="none"/>
+      <path d="M-27 13-14 1-5 10 8-7 27 13v3q0 6-6 6h-42q-6 0-6-6Z" fill="#9AACE9" stroke="#4459A8"/>
+      <circle cx="22" cy="-17" r="13" fill="#374F9F" stroke="#F8FAFD"/>
+      <path d="M22-11v-12m-5 5 5-5 5 5" stroke="white"/>
+    </g>
+    <g transform="translate(360 52)">
+      <path d="M-26-11v-10q0-5 5-5h10M11-26h10q5 0 5 5v10M-26 11v10q0 5 5 5h10M26 11v10q0 5-5 5H11" stroke="#6653C8"/>
+      <circle r="16" fill="#E6E1FF" stroke="#6653C8" stroke-dasharray="3 5"/>
+      <circle r="5" fill="#6653C8"/>
+      <path d="M5 6 15 31l4-9 10 9 4-4-10-10 9-3Z" fill="#272345" stroke="#F8FAFD" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(600 52)">
+      <g transform="rotate(49 0 16)">
+        <rect x="-24" y="-29" width="24" height="54" rx="5" fill="#9CE4D6" stroke="#13776F"/>
+        <path d="M-23-11h22" stroke="#13776F"/>
+      </g>
+      <g transform="rotate(18 0 16)">
+        <rect x="-24" y="-29" width="24" height="54" rx="5" fill="#FFD780" stroke="#995620"/>
+        <path d="M-23-11h22" stroke="#995620"/>
+      </g>
+      <g transform="rotate(-13 0 16)">
+        <rect x="-24" y="-29" width="24" height="54" rx="5" fill="#CABFFF" stroke="#5B43BF"/>
+        <path d="M-23-11h22" stroke="#5B43BF"/>
+        <circle cx="-12" cy="15" r="3" fill="#5B43BF"/>
+      </g>
+    </g>
+    <g transform="translate(840 52)">
+      <rect x="-29" y="-21" width="58" height="42" rx="7" fill="#E5E9F2" stroke="#33425C"/>
+      <path d="M0-21h22q7 0 7 7v28q0 7-7 7H0Z" fill="#A99AFF" stroke="#33425C"/>
+      <path d="M0-29v58" stroke="#33425C"/>
+      <path d="m-11-5-5 5 5 5M11-5l5 5-5 5" stroke="#33425C"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#1A2138">
+    <text x="120" y="114">Upload</text><text x="360" y="114">Select</text>
+    <text x="600" y="114">Recolor</text><text x="840" y="114">Compare</text>
+  </g>
+  <g text-anchor="middle" font-size="17.5" fill="#43526C">
+    <text x="120" y="142">Choose a photo</text><text x="360" y="142">Click the object</text>
+    <text x="600" y="142">Pick a target color</text><text x="840" y="142">Toggle before / after</text>
+  </g>
+</svg>

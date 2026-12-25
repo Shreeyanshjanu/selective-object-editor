@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="Selective Object Editor" font-family="Segoe UI, Arial, sans-serif">
+  <title>Selective Object Editor</title>
+  <rect x="1" y="1" width="78" height="78" rx="21" fill="#1A2138" stroke="#555D7E" stroke-width="2"/>
+  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <path d="M15 26v-7q0-4 4-4h7m21 0h7q4 0 4 4v7M15 47v7q0 4 4 4h7"/>
+  </g>
+  <circle cx="36.5" cy="36.5" r="15.5" fill="#9685FF"/>
+  <path d="M21 36.5a15.5 15.5 0 0 1 15.5-15.5v15.5L25.54 47.46A15.45 15.45 0 0 1 21 36.5Z" fill="#4FDBC6"/>
+  <path d="M36.5 21A15.5 15.5 0 0 1 52 36.5H36.5Z" fill="#FFD466"/>
+  <path d="M39 38l10.5 27 4-9L63 66l5-5-9.5-9.5 9-4Z" fill="#fff" stroke="#1A2138" stroke-width="3.2" stroke-linejoin="round"/>
+</svg>

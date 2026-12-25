@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="294" viewBox="0 0 950 294" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#19243A">
+  <title id="title">First selection and average recoloring time on CPU</title>
+  <desc id="desc">Two bar charts with independent scales. For the four photos, SAM took 13.57 to 16.59 seconds and the recoloring function averaged 9 to 97 milliseconds.</desc>
+  <!-- Values from COMPARISON.md, Measured results. SAM scale 0 to 20 s. Recolor scale 0 to 100 ms. -->
+  <rect x=".75" y=".75" width="948.5" height="292.5" rx="16" fill="#F8FAFD" stroke="#DAE0ED" stroke-width="1.5"/>
+  <g font-size="20" font-weight="700">
+    <text x="28" y="40">Input photo</text>
+    <text x="240" y="40" fill="#4E3DB2">First selection (s)</text>
+    <text x="603" y="40" fill="#07675F">Average recolor (ms)</text>
+  </g>
+  <path d="M578 20V273" stroke="#D8E0ED"/>
+  <g font-size="15.5" fill="#506079">
+    <path d="M240 80V280" stroke="#DDE2EC"/>
+    <text x="240" y="70" text-anchor="middle">0</text>
+    <path d="M300 80V280" stroke="#DDE2EC"/>
+    <text x="300" y="70" text-anchor="middle">5</text>
+    <path d="M360 80V280" stroke="#DDE2EC"/>
+    <text x="360" y="70" text-anchor="middle">10</text>
+    <path d="M420 80V280" stroke="#DDE2EC"/>
+    <text x="420" y="70" text-anchor="middle">15</text>
+    <path d="M480 80V280" stroke="#DDE2EC"/>
+    <text x="480" y="70" text-anchor="middle">20</text>
+    <path d="M603 80V280" stroke="#DDE2EC"/>
+    <text x="603" y="70" text-anchor="middle">0</text>
+    <path d="M663 80V280" stroke="#DDE2EC"/>
+    <text x="663" y="70" text-anchor="middle">25</text>
+    <path d="M723 80V280" stroke="#DDE2EC"/>
+    <text x="723" y="70" text-anchor="middle">50</text>
+    <path d="M783 80V280" stroke="#DDE2EC"/>
+    <text x="783" y="70" text-anchor="middle">75</text>
+    <path d="M843 80V280" stroke="#DDE2EC"/>
+    <text x="843" y="70" text-anchor="middle">100</text>
+  </g>
+  <path d="M28 84H922" stroke="#D0D9E8"/>
+  <g transform="translate(0 110)">
+    <text x="28" y="6" font-size="17" font-weight="400" fill="#29354D">test_image_1.jpg</text>
+    <rect x="240" y="-8" width="173.76" height="16" rx="3" fill="#6552CE"/>
+    <text x="552" y="6" text-anchor="end" font-weight="600">14.48 s</text>
+    <rect x="603" y="-8" width="232.80" height="16" rx="3" fill="#137D72"/>
+    <text x="921" y="6" text-anchor="end" font-weight="600">97 ms</text>
+  </g>
+  <g transform="translate(0 159)">
+    <text x="28" y="6" font-size="17" font-weight="400" fill="#29354D">test_image_2.jpg</text>
+    <rect x="240" y="-8" width="162.84" height="16" rx="3" fill="#6552CE"/>
+    <text x="552" y="6" text-anchor="end" font-weight="600">13.57 s</text>
+    <rect x="603" y="-8" width="28.80" height="16" rx="3" fill="#137D72"/>
+    <text x="921" y="6" text-anchor="end" font-weight="600">12 ms</text>
+  </g>
+  <g transform="translate(0 208)">
+    <text x="28" y="6" font-size="17" font-weight="700" fill="#29354D">test_image_3.jpg</text>
+    <rect x="240" y="-8" width="199.08" height="16" rx="3" fill="#6552CE"/>
+    <text x="552" y="6" text-anchor="end" font-weight="600">16.59 s</text>
+    <rect x="603" y="-8" width="48.00" height="16" rx="3" fill="#137D72"/>
+    <text x="921" y="6" text-anchor="end" font-weight="600">20 ms</text>
+  </g>
+  <g transform="translate(0 257)">
+    <text x="28" y="6" font-size="17" font-weight="400" fill="#29354D">your-test-image.jpg</text>
+    <rect x="240" y="-8" width="189.84" height="16" rx="3" fill="#6552CE"/>
+    <text x="552" y="6" text-anchor="end" font-weight="600">15.82 s</text>
+    <rect x="603" y="-8" width="21.60" height="16" rx="3" fill="#137D72"/>
+    <text x="921" y="6" text-anchor="end" font-weight="600">9 ms</text>
+  </g>
+</svg>
